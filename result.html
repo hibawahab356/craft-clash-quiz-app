@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster | Results</title>
+    <link rel="stylesheet" href="./style.css">
+<script src="https://kit.fontawesome.com/d3487878c9.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+
+    <nav>
+    <h2><i class="fa-solid fa-graduation-cap"></i> QuizMaster</h2>
+    </nav>
+
+    <section class="resultSection">
+
+<h2><i class="fa-solid fa-circle-check"></i> Quiz Completed</h2>
+
+        <p>Here are your results:</p>
+
+        <div class="resultInfo">
+
+            <div>
+                <h3 id="correctAnswers">0 / 10</h3>
+                <p> <i class="fa-solid fa-circle-check"></i> Correct Answers</p>
+            </div>
+
+            <div>
+                <h3 id="yourScore">0%</h3>
+                <p><i class="fa-solid fa-trophy"></i> Your Score</p>
+            </div>
+
+            <div>
+                <h3 id="timeTaken"></h3>
+           <p><i class="fa-solid fa-clock"></i> Time Taken</p>
+            </div>
+
+        </div>
+
+        <article>
+
+            <h3>Answer Summary</h3>
+<p id="correctCount">
+    Correct: 0
+</p>
+          <p id="incorrectCount">
+    Incorrect: 0
+</p>
+
+        </article>
+
+      <button id="restartBtn">
+    <i class="fa-solid fa-rotate-right"></i> Restart Quiz
+</button>
+
+    </section>
+<footer>
+    <p><i class="fa-regular fa-copyright"></i> 2026 QuizMaster. All rights reserved.</p>
+    <p>CraftClash Tech <i class="fa-solid fa-heart"></i></p>
+</footer>
+
+    <script src="./app.js"></script>
+
+</body>
+</html>
