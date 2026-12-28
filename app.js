@@ -100,13 +100,14 @@ startBtn && startBtn.addEventListener("click", (event) => {
 
 let questionNo = 0
 let score = 0
-
+let answeredQuestions = 0
+let skippedQuestions = 0
 // main container
 let restartButton = document.querySelector("#restartBtn")
 let quizQuestions = document.querySelector("#questionBox")
 let correctQuestion = document.querySelector("#correctCount")
 let incorrectQuestion = document.querySelector("#incorrectCount")
-
+let unanswered = document.querySelector("#unansweredCount")
 
 
 const showQuestion = () => {
@@ -162,14 +163,6 @@ const showQuestion = () => {
                 option.addEventListener("click", () => {
                     nextButton.disabled = false
 
-                    // console.log(option.value);
-                    if (option.value === questions[questionNo].correctOption) {
-                        score++
-
-
-
-                    }
-
 
                 })
             })
@@ -189,20 +182,78 @@ if (scoreElement) {
 
 
 }
+// skip btn
 
+
+let skipButton = document.querySelector("#skipBtn")
+
+skipButton && skipButton.addEventListener("click", () => {
+
+    skippedQuestions++
+    questionNo++
+
+    if (questionNo === questions.length) {
+
+        localStorage.setItem("Score", score)
+        localStorage.setItem("Unanswered", skippedQuestions)
+        localStorage.setItem("End Time", Date.now())
+
+        window.location.href = "./result.html"
+
+    }
+    else {
+        showQuestion()
+    }
+
+})
 
 // next btn
 
 let nextButton = document.querySelector("#nextBtn")
 
 showQuestion()
+
+let timerElement = document.querySelector("#timer")
+let timeLeft = 180
+
+if (timerElement && quizQuestions) {
+    let startTime = Date.now()
+    localStorage.setItem("Start Time", startTime)
+
+    let timer = setInterval(() => {
+
+        timeLeft--
+
+        let minutes = Math.floor(timeLeft / 60)
+        let seconds = timeLeft % 60
+
+        timerElement.innerHTML =
+            `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`
+
+        if (timeLeft === 0) {
+            clearInterval(timer)
+            localStorage.setItem("Score", score)
+            localStorage.setItem("Answered", answeredQuestions)
+            localStorage.setItem("Unanswered", skippedQuestions + (questions.length - questionNo))
+            localStorage.setItem("End Time", Date.now())
+            window.location.href = "./result.html"
+        }
+
+    }, 1000)
+}
 nextButton && nextButton.addEventListener("click", () => {
+    let selectedOption = document.querySelector('input[name="options"]:checked')
+
+    if (selectedOption.value === questions[questionNo].correctOption) {
+        score++
+    }
     questionNo++
     if (questionNo === questions.length) {
         let endTime = Date.now()
-        window.location.href = `./result.html`
+
         localStorage.setItem("End Time", endTime)
         localStorage.setItem("Score", score)
+        localStorage.setItem("Unanswered", skippedQuestions)
         window.location.href = "./result.html"
 
     }
@@ -212,29 +263,37 @@ nextButton && nextButton.addEventListener("click", () => {
 })
 
 
-// for score
+
 if (time) {
     let startTime = localStorage.getItem("Start Time")
-    let endTime = localStorage.getItem("End Time")
-let totalTime = (endTime - startTime) / 1000
-time.innerHTML = `${Math.floor(totalTime)} sec`
+    let endTime = Number(localStorage.getItem("End Time"))
+    let totalTime = Math.floor((endTime - startTime) / 1000)
+
+    let minutes = Math.floor(totalTime / 60)
+    let seconds = totalTime % 60
+
+    time.innerHTML = `${minutes} min ${seconds} sec`
 }
 
+if (correctQuestion && incorrectQuestion) {
 
-if(correctQuestion && incorrectQuestion){
-    let finalScore = localStorage.getItem("Score")
-    let incorrect = (questions.length - finalScore)
+    let finalScore = Number(localStorage.getItem("Score"))
+
+    let unanswered = Number(localStorage.getItem("Unanswered")) || 0
+
+    let incorrect = questions.length - finalScore - unanswered
 
     correctQuestion.innerHTML = `<i class="fa-solid fa-circle-check"></i> Correct: ${finalScore}`
-
     incorrectQuestion.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrect: ${incorrect}`
-
     correctAnswers.innerHTML = `${finalScore} / ${questions.length}`
 
+    document.querySelector("#unansweredCount").innerHTML =
+        `Unanswered: ${unanswered}`
 }
 
-
 // restart btn
-restartButton && restartButton.addEventListener("click",()=>{
+restartButton && restartButton.addEventListener("click", () => {
+    localStorage.removeItem("Score")
+    localStorage.removeItem("Unanswered")
     window.location.href = "./quiz.html"
 })

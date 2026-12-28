@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QuizMaster | Quiz</title>
     <link rel="stylesheet" href="./style.css">
-<script src="https://kit.fontawesome.com/d3487878c9.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/d3487878c9.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
     <nav>
-    <h2><i class="fa-solid fa-graduation-cap"></i> QuizMaster</h2>
+        <h2><i class="fa-solid fa-graduation-cap"></i> QuizMaster</h2>
     </nav>
 
     <section class="quizSection">
@@ -20,12 +20,15 @@
         <header>
 
             <p id="questionCount"></p>
-
+            <p class="timer">
+                <i class="fa-regular fa-clock"></i>
+                Time Left: <span id="timer">3:00</span>
+            </p>
             <div class="progressBar">
                 <div id="progress"></div>
             </div>
 
-         
+
 
         </header>
 
@@ -33,19 +36,24 @@
 
             <div id="questionBox"></div>
 
-           <button id="nextBtn">
-    Next Question <i class="fa-solid fa-arrow-right"></i>
-</button>
+            <button id="nextBtn">
+                Next Question <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <button id="skipBtn">
+                Skip Question <i class="fa-solid fa-arrow-right"></i>
+            </button>
 
         </article>
 
     </section>
-<footer>
-    <p><i class="fa-regular fa-copyright"></i> 2026 QuizMaster. All rights reserved.</p>
-    <p>CraftClash Tech <i class="fa-solid fa-heart"></i></p>
-</footer>
+    <footer>
+        <p><i class="fa-regular fa-copyright"></i> 2026 QuizMaster. All rights reserved.</p>
+        <p>CraftClash Tech <i class="fa-solid fa-heart"></i></p>
+    </footer>
 
     <script src="./app.js"></script>
 
 </body>
+
 </html>

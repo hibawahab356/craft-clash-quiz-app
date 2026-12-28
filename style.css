@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -167,6 +166,32 @@ main small {
     margin-top: 12px;
 }
 
+#skipBtn {
+    margin-top: 12px;
+    margin-left: 10px;
+    background-color: #776b60;
+}
+
+#nextBtn,
+#skipBtn {
+    width: 180px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 5px 10px 0;
+    padding: 0;
+    box-sizing: border-box;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+
+#skipBtn:hover {
+    background-color: #5e5147;
+}
+
 button:disabled {
     background-color: #c9bba6;
     cursor: not-allowed;
@@ -257,10 +282,10 @@ footer {
         width: 100%;
     }
 
-   main aside {
-    width: 100%;
-    order: -1;
-}
+    main aside {
+        width: 100%;
+        order: -1;
+    }
 
     main h1 {
         font-size: 38px;
