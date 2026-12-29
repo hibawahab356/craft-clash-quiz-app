@@ -91,8 +91,7 @@ let correctAnswers = document.querySelector("#correctAnswers")
 
 startBtn && startBtn.addEventListener("click", (event) => {
     event.preventDefault()
-    let startTime = Date.now()
-    localStorage.setItem("Start Time", startTime)
+    localStorage.removeItem("Start Time")
     window.location.href = "./quiz.html";
 
 
@@ -100,53 +99,44 @@ startBtn && startBtn.addEventListener("click", (event) => {
 
 let questionNo = 0
 let score = 0
-let answeredQuestions = 0
 let skippedQuestions = 0
-// main container
+
 let restartButton = document.querySelector("#restartBtn")
 let quizQuestions = document.querySelector("#questionBox")
 let correctQuestion = document.querySelector("#correctCount")
 let incorrectQuestion = document.querySelector("#incorrectCount")
-let unanswered = document.querySelector("#unansweredCount")
 
 
 const showQuestion = () => {
     if (quizQuestions) {
-
-        if (questionNo == questions.length) {
-            document.write("Quiz ended")
-        }
-        else {
+document.querySelector("#questionNumber").innerHTML = `Question ${questionNo + 1} of ${questions.length}`;
+        
+        
             quizQuestions.innerHTML = `<h1> ${questionNo + 1} ${questions[questionNo].question}</h1>
 
 <label>
         <input type="radio" name="options" value="${questions[questionNo].option1}">
         ${questions[questionNo].option1}
     </label>
-<br>
-    <br>
 
 <label>
         <input type="radio" name="options" value="${questions[questionNo].option2}">
         ${questions[questionNo].option2}
     </label>
-<br>
-    <br>
+
 
 
 <label>
         <input type="radio" name="options" value="${questions[questionNo].option3}">
         ${questions[questionNo].option3}
     </label>
-<br>
-    <br>
+
 
     <label>
         <input type="radio" name="options" value="${questions[questionNo].option4}">
         ${questions[questionNo].option4}
     </label>
-<br>
-    <br>
+
 
 `
             // for progress bar 
@@ -156,9 +146,9 @@ const showQuestion = () => {
             progress.style.width = `${progressPercentage}%`;
 
 
-            nextButton.disabled = "true"
+            nextButton.disabled = true
             let options = document.querySelectorAll("input")
-            // console.log(options);
+
             options.forEach((option) => {
                 option.addEventListener("click", () => {
                     nextButton.disabled = false
@@ -170,14 +160,14 @@ const showQuestion = () => {
 
         }
 
-    }
+    
 }
 
 
 if (scoreElement) {
     let finalScore = localStorage.getItem("Score")
     let totalScore = (finalScore / questions.length) * 100
-    // console.log(totalScore);
+
     scoreElement.innerHTML = `${totalScore}%`
 
 
@@ -233,7 +223,6 @@ if (timerElement && quizQuestions) {
         if (timeLeft === 0) {
             clearInterval(timer)
             localStorage.setItem("Score", score)
-            localStorage.setItem("Answered", answeredQuestions)
             localStorage.setItem("Unanswered", skippedQuestions + (questions.length - questionNo))
             localStorage.setItem("End Time", Date.now())
             window.location.href = "./result.html"
@@ -288,7 +277,7 @@ if (correctQuestion && incorrectQuestion) {
     correctAnswers.innerHTML = `${finalScore} / ${questions.length}`
 
     document.querySelector("#unansweredCount").innerHTML =
-        `Unanswered: ${unanswered}`
+        ` <i class="fa-solid fa-circle-question"></i> Unanswered: ${unanswered}`
 }
 
 // restart btn

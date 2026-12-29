@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -13,6 +14,7 @@ body {
     flex-direction: column;
 }
 
+
 nav {
     padding: 20px 8%;
     background-color: #ffffff;
@@ -23,6 +25,8 @@ nav h2 {
     font-size: 25px;
     color: #a66b16;
 }
+
+
 
 main {
     width: 84%;
@@ -83,6 +87,8 @@ main img {
     font-size: 14px;
 }
 
+
+
 button {
     background-color: #b47b26;
     color: #ffffff;
@@ -92,10 +98,16 @@ button {
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 button:hover {
     background-color: #936018;
+}
+
+button:disabled {
+    background-color: #c9bba6;
+    cursor: not-allowed;
 }
 
 main small {
@@ -103,6 +115,8 @@ main small {
     margin-top: 16px;
     color: #887d72;
 }
+
+
 
 .quizSection {
     width: 85%;
@@ -118,10 +132,39 @@ main small {
     margin-bottom: 18px;
 }
 
-#questionCount {
-    margin-bottom: 12px;
+
+
+#questionNumber {
+    margin-bottom: 15px;
+    color: #a66b16;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+
+.timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    margin: 12px 0 18px;
+    background-color: #fbf1df;
+    color: #a66b16;
+    border: 1px solid #eee0c8;
+    border-radius: 6px;
+    font-size: 15px;
     font-weight: bold;
 }
+
+#timer {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Progress Bar */
 
 .progressBar {
     width: 100%;
@@ -137,16 +180,18 @@ main small {
     border-radius: 10px;
 }
 
+
+
 #questionBox h1 {
     font-size: 25px;
     line-height: 1.5;
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
 #questionBox label {
     display: block;
-    padding: 11px 14px;
-    margin-bottom: 8px;
+    padding: 9px 14px;
+    margin-bottom: 20px;
     background-color: #fbf8f2;
     border: 1px solid #eee5d8;
     border-radius: 7px;
@@ -162,15 +207,7 @@ main small {
     accent-color: #b47b26;
 }
 
-#nextBtn {
-    margin-top: 12px;
-}
 
-#skipBtn {
-    margin-top: 12px;
-    margin-left: 10px;
-    background-color: #776b60;
-}
 
 #nextBtn,
 #skipBtn {
@@ -182,20 +219,19 @@ main small {
     gap: 8px;
     margin: 10px 5px 10px 0;
     padding: 0;
-    box-sizing: border-box;
     white-space: nowrap;
     vertical-align: middle;
 }
 
+#skipBtn {
+    background-color: #776b60;
+}
 
 #skipBtn:hover {
     background-color: #5e5147;
 }
 
-button:disabled {
-    background-color: #c9bba6;
-    cursor: not-allowed;
-}
+
 
 .resultSection {
     width: 85%;
@@ -257,6 +293,8 @@ button:disabled {
     margin: 10px 0;
 }
 
+
+
 footer {
     padding: 18px 8%;
     margin-top: auto;
@@ -269,6 +307,7 @@ footer {
     font-size: 13px;
 }
 
+
 @media (max-width: 768px) {
 
     main {
@@ -278,12 +317,12 @@ footer {
         padding: 40px 0;
     }
 
-    main article {
+    main article,
+    main aside {
         width: 100%;
     }
 
     main aside {
-        width: 100%;
         order: -1;
     }
 
@@ -315,10 +354,11 @@ footer {
     }
 
     #questionBox label {
-        padding: 10px;
-        margin-bottom: 8px;
+        padding: 9px 10px;
     }
 }
+
+
 
 @media (max-width: 480px) {
 
