@@ -17,5 +17,13 @@ An interactive and responsive quiz application built using HTML, CSS, and JavaSc
 - JavaScript
 - Font Awesome
 
+## Screenshots
+
+![Homepage](screenshots/home.jpg)
+
+![Quiz](screenshots/quiz.jpg)
+
+![Result](screenshots/result.jpg)
+
 ## Author
 Hiba Wahab
